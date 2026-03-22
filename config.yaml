@@ -1,0 +1,22 @@
+models:
+  executor: gpt-4o-mini
+  judge: gpt-4o
+  engineer: gpt-4o
+  embedding: text-embedding-3-small
+
+dataset:
+  path: data/dataset.csv
+  input_column: input
+  expected_output_column: expected_output
+
+optimization:
+  max_epochs: 20
+  patience: 3
+  patience_delta: 0.02
+  similarity_threshold: 0.8
+
+output:
+  prompt_file: results/optimized_prompt.txt
+
+judge:
+  output_type: auto  # auto | binary | similarity

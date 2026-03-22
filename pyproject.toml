@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "autoprompt"
+version = "0.1.0"
+description = "Iterative prompt optimization engine"
+authors = []
+packages = [{ include = "autoprompt" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+openai = "^1.0"
+pydantic = "^2.0"
+pydantic-ai = "^0.0.1"
+python-dotenv = "^1.0"
+pyyaml = "^6.0"
+click = "^8.0"
+numpy = "^1.26"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-asyncio = "^0.23"
+ruff = "^0.4"
+pyright = "^1.1"
+
+[tool.poetry.scripts]
+autoprompt = "autoprompt.cli:cli"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
